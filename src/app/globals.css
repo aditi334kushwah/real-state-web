@@ -130,6 +130,19 @@ h4,
   animation: wordSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes marqueeLtr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-ltr {
+  animation: marqueeLtr 26s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
   .animate-fade-up-delay-1,
@@ -137,7 +150,8 @@ h4,
   .animate-float-slow,
   .animate-float-delayed,
   .animate-ken-burns,
-  .animate-word-slide {
+  .animate-word-slide,
+  .animate-marquee-ltr {
     animation: none !important;
   }
 }

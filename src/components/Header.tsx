@@ -20,36 +20,49 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-xs">
-      {/* Light Top Info Bar */}
-      <div className="bg-cream-dark text-ink text-xs border-b border-border-warm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span className="inline-flex items-center gap-1.5 text-gold-dark font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5 text-gold-dark shrink-0" />
-              <span>UP-RERA Reg. No: {COMPANY.reraNumber}</span>
-            </span>
-            <span className="hidden md:inline-flex items-center gap-1.5 text-muted">
-              <Clock className="w-3.5 h-3.5 text-gold-dark shrink-0" />
-              <span>{COMPANY.officeHours}</span>
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-ink/85">
-            <a
-              href={COMPANY.phoneHref}
-              className="inline-flex items-center gap-1.5 hover:text-gold-dark transition-colors font-medium"
+      {/* Light Top Info Bar — Continuous Left-to-Right Ticker */}
+      <div className="bg-cream-dark text-ink text-xs border-b border-border-warm overflow-hidden">
+        <div className="flex w-max animate-marquee-ltr hover:[animation-play-state:paused] py-2">
+          {[0, 1].map((dup) => (
+            <div
+              key={dup}
+              aria-hidden={dup === 1}
+              className="flex items-center gap-8 px-4 shrink-0"
             >
-              <Phone className="w-3.5 h-3.5 text-gold-dark shrink-0" />
-              <span>{COMPANY.phone}</span>
-            </a>
-            <a
-              href={COMPANY.emailHref}
-              className="hidden sm:inline-flex items-center gap-1.5 hover:text-gold-dark transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5 text-gold-dark shrink-0" />
-              <span>{COMPANY.email}</span>
-            </a>
-          </div>
+              <span className="inline-flex items-center gap-1.5 text-gold-dark font-semibold whitespace-nowrap">
+                <ShieldCheck className="w-3.5 h-3.5 text-gold-dark shrink-0" />
+                <span>UP-RERA Reg. No: {COMPANY.reraNumber}</span>
+              </span>
+              <span className="text-border-warm">&bull;</span>
+              <span className="inline-flex items-center gap-1.5 text-muted whitespace-nowrap">
+                <Clock className="w-3.5 h-3.5 text-gold-dark shrink-0" />
+                <span>{COMPANY.officeHours}</span>
+              </span>
+              <span className="text-border-warm">&bull;</span>
+              <a
+                href={COMPANY.phoneHref}
+                tabIndex={dup === 1 ? -1 : undefined}
+                className="inline-flex items-center gap-1.5 hover:text-gold-dark transition-colors font-medium whitespace-nowrap"
+              >
+                <Phone className="w-3.5 h-3.5 text-gold-dark shrink-0" />
+                <span>{COMPANY.phone}</span>
+              </a>
+              <span className="text-border-warm">&bull;</span>
+              <a
+                href={COMPANY.emailHref}
+                tabIndex={dup === 1 ? -1 : undefined}
+                className="inline-flex items-center gap-1.5 hover:text-gold-dark transition-colors whitespace-nowrap"
+              >
+                <Mail className="w-3.5 h-3.5 text-gold-dark shrink-0" />
+                <span>{COMPANY.email}</span>
+              </a>
+              <span className="text-border-warm">&bull;</span>
+              <span className="text-ink/80 font-medium whitespace-nowrap">
+                {COMPANY.name} &mdash; {COMPANY.city}
+              </span>
+              <span className="text-border-warm">&bull;</span>
+            </div>
+          ))}
         </div>
       </div>
 
